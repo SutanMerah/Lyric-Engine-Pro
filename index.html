@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lyric Engine Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-image"></div>
+    <div class="overlay"></div>
+
+    <div class="main-container">
+        <div class="left-panel">
+            <div class="header-inside">
+                <h1 class="song-title">가자! 통일조국 <span class="artist-name">희망새</span></h1>
+            </div>
+
+            <div class="cover-wrapper">
+                <img src="cover.jpg" alt="Cover Art" class="main-cover">
+            </div>
+
+            <div class="translation-box">
+                <p id="translation-text"> </p>
+            </div>
+
+<div class="player-bar-inside">
+    <div class="progress-container">
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+        <div class="time-info">
+            <span id="current-time" class="time">00:00</span>
+            <span id="duration-time" class="time">00:00</span>
+        </div>
+    </div>
+    <div class="control-buttons">
+        <button class="btn" title="Previous">⏮</button>
+        <button class="btn play-pause" id="play-pause-btn" title="Play/Pause">&#10074;&#10074;</button>
+        <button class="btn" title="Next">⏭</button>
+    </div>
+</div>
+        </div>
+
+        <div class="right-panel">
+            <div class="lyrics-mask">
+                <div class="lyrics-wrapper" id="lyrics-wrapper">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+<div class="export-container">
+        <button id="record-btn" class="btn-export">Export to MP4</button>
+    </div>
+
+    <canvas id="recorder-canvas" width="1920" height="1080" style="display: none;"></canvas>
+
+    <audio id="audio-player" src="song.mp3"></audio>
+    <script src="engine.js"></script>
+</body>
+</html>

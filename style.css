@@ -1,0 +1,303 @@
+/* --- FONT FACE --- */
+@font-face {
+    font-family: 'MuseumClassic';
+    src: url('museum_classic.ttf') format('truetype');
+}
+
+/* --- RESET & BASE --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    color: #fff;
+    font-family: 'MuseumClassic', sans-serif; /* Semua teks pakai ini */
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+/* --- BACKGROUND (MURNI bg.jpg) --- */
+.background-image {
+    position: fixed;
+    inset: 0;
+    background: url('bg.jpg') center/cover no-repeat;
+    z-index: -2;
+    /* Efek blur & brightness dihapus sesuai permintaan */
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.2); /* Hanya overlay tipis agar teks terbaca */
+    z-index: -1;
+}
+
+/* --- MAIN CONTAINER --- */
+.main-container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    padding: 40px 100px;
+    gap: 60px;
+    align-items: center;
+}
+
+/* --- PANEL KIRI --- */
+.left-panel {
+    flex: 0 0 35%;
+    display: flex;
+    flex-direction: column;
+    /* Ubah ke flex-start agar posisi berurutan dari atas, 
+       tapi kita beri margin auto agar tetap terlihat di tengah layar */
+    justify-content: flex-start; 
+    height: fit-content;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.header-inside {
+    margin-bottom: 20px;
+    margin-left: 60px;
+    height: 60px; /* Kunci tinggi header */
+}
+
+.song-title {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.artist-name {
+    font-size: 1.1rem;
+    opacity: 0.7;
+}
+
+.main-cover {
+    width: 300px;
+    height: 300px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    margin-left: 60px;
+    flex-shrink: 0; /* Mencegah gambar rusak/gepeng saat ada desakan */
+}
+
+.translation-box {
+    margin: 20px 0 20px 60px;
+    width: 300px;
+    /* Kunci tinggi untuk sekitar 4 baris teks */
+    height: 100px; 
+    display: flex;
+    align-items: center; /* Subtitle tetap di tengah kotak hitam virtual ini */
+    overflow: hidden;
+}
+
+#translation-text {
+    font-size: 1.1rem;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.7);
+    /* Batasi maksimal 4 baris, sisanya sembunyikan jika terlalu panjang */
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.player-bar-inside {
+    width: 300px;
+    margin-left: 60px;
+}
+
+.progress-container {
+    width: 100%;
+    margin-bottom: 0px;
+}
+
+.time { font-size: 0.75rem; opacity: 0.5; }
+
+.progress-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #fff;
+    border-radius: 2px;
+    width: 0%;
+}
+
+.time-info {
+    display: flex;
+    justify-content: space-between; /* Meletakkan waktu di ujung kiri dan kanan */
+    margin-top: 4px;
+    margin-bottom: 0px;
+}
+
+.time { 
+    font-size: 0.75rem; 
+    opacity: 0.6; 
+    font-family: 'MuseumClassic', sans-serif;
+}
+
+/* --- PANEL KANAN (LIRIK) --- */
+.right-panel {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding-right: 40px; /* Ruang agar teks panjang tidak mentok layar */
+}
+
+.lyrics-mask {
+    width: 100%;
+    height: 70vh;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, transparent, black 25%, black 75%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 25%, black 75%, transparent);
+}
+
+.lyrics-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Gunakan cubic-bezier untuk pergerakan yang lebih 'organik' dan mulus */
+    transition: transform 0.8s cubic-bezier(0.2, 1, 0.2, 1);
+    will-change: transform; /* Optimasi performa browser */
+}
+
+.line {
+    width: 100%;
+    padding: 20px 40px; /* Padding lebih besar agar glow tidak mepet */
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.15); /* Lebih redup saat tidak aktif */
+    text-align: center;
+    transition: color 0.6s ease, transform 0.6s ease, text-shadow 0.6s ease;
+    word-wrap: break-word;
+    white-space: normal;
+}
+
+.line.active {
+    color: #fff;
+    transform: scale(1.08); /* Sedikit lebih besar agar menonjol */
+    text-shadow: 
+        0 0 15px rgba(74, 222, 128, 0.9), /* Hijau terang */
+        0 0 30px rgba(34, 197, 94, 0.5);  /* Hijau pudar */
+}
+
+/* --- PLAYER MUSIC (Refined Minimalist) --- */
+.player-bar-inside {
+    width: 300px;
+    margin-left: 60px;
+}
+
+.control-buttons {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    
+    /* Gunakan lebar penuh agar kita bisa kontrol posisinya lewat padding */
+    width: 100%; 
+    
+    /* Padding ini kuncinya: 
+       Menarik tombol Previous & Next masuk ke dalam agar sejajar dengan angka.
+       Jika angka '00:00' lebarnya sekitar 35-40px, padding 32px adalah titik manisnya.
+    */
+    padding: 0 48px;
+
+    /* Gunakan margin-top nol atau bahkan negatif kecil untuk merapatkan */
+    margin: 0 auto; 
+    position: relative;
+    top: -5px; /* Menarik container tombol sedikit ke atas */
+}   
+
+.btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.1rem; /* Ukuran icon dikecilkan agar elegan */
+    cursor: pointer;
+    opacity: 0.6;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.btn:hover {
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+.play-pause {
+    background: #fff !important;
+    color: #000 !important;
+    width: 42px; 
+    height: 42px;
+    border-radius: 50%;
+    font-size: 0.9rem; /* Simbol II atau ▶ sedikit lebih kecil agar clean */
+    opacity: 1 !important;
+    
+    /* Glow effect yang halus sesuai gambar */
+    box-shadow: 
+        0 4px 12px rgba(255, 255, 255, 0.2),
+        0 0 20px rgba(255, 255, 255, 0.1);
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.play-pause:hover {
+    transform: scale(1.05);
+    box-shadow: 
+        0 6px 15px rgba(255, 255, 255, 0.3),
+        0 0 25px rgba(255, 255, 255, 0.15);
+}
+
+/* Memastikan icon Play (▶) terlihat seimbang di tengah lingkaran */
+.play-pause:contains("▶") {
+    padding-left: 3px; 
+}
+
+/* --- EXPORT BUTTON --- */
+.export-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.btn-export {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-family: 'MuseumClassic', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.btn-export:hover {
+    background: white;
+    color: black;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+}
+
+.btn-export:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
